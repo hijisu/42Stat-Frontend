@@ -1,10 +1,24 @@
-FROM node:19-alpine3.16
-
-RUN npm install -g pnpm
-RUN apk add python3 make g++
-
+# syntax=docker/dockerfile:1
+FROM node:19-alpine3.16 AS build
+RUN npm install -g pnpm@9
+RUN apk add --no-cache python3 make g++
 WORKDIR /app
+COPY app/package.json app/pnpm-lock.yaml ./
+RUN pnpm i --ignore-scripts --frozen-lockfile
+COPY app/ ./
 
-COPY entry.prod.sh /tmp/
+ARG VITE_BACKEND_GRAPHQL_ENDPOINT
+ARG VITE_FT_OAUTH_CLIENT_ID
+ARG VITE_FT_OAUTH_REDIRECT_URI
+ARG VITE_GAPI_CLIENT_ID
+ENV VITE_BACKEND_GRAPHQL_ENDPOINT=${VITE_BACKEND_GRAPHQL_ENDPOINT} \
+    VITE_FT_OAUTH_CLIENT_ID=${VITE_FT_OAUTH_CLIENT_ID} \
+    VITE_FT_OAUTH_REDIRECT_URI=${VITE_FT_OAUTH_REDIRECT_URI} \
+    VITE_GAPI_CLIENT_ID=${VITE_GAPI_CLIENT_ID}
+RUN echo "packages: ['.']" >> pnpm-workspace.yaml
+RUN pnpm build
 
-ENTRYPOINT [ "sh", "/tmp/entry.prod.sh" ]
+FROM nginx:1.25-alpine AS runtime
+COPY --from=build /app/dist /usr/share/nginx/html
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+EXPOSE 8080

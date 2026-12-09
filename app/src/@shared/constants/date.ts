@@ -10,7 +10,7 @@ export const MILLISECONDS = {
   YEAR: 1000 * 3600 * 24 * 365,
 } as const;
 
-export const FT_BEGIN_AT = new Date('2020-01-20');
+export const FT_BEGIN_AT = new Date('2024-02-26');
 export const CALENDAR_MONTHS_FROM_FT_BEGIN_AT = differenceInCalendarMonths(
   new Date(),
   FT_BEGIN_AT,

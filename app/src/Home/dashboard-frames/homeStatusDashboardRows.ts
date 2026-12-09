@@ -33,11 +33,11 @@ export const homeStatusDashboardRows: DashboardRowType[] = [
         colSpan: 1,
         elementId: 8,
       },
-      {
-        rowSpan: 2,
-        colSpan: 1,
-        elementId: 13,
-      },
+      // {
+      //   rowSpan: 2,
+      //   colSpan: 1,
+      //   elementId: 13,
+      // },
     ],
   },
 ];

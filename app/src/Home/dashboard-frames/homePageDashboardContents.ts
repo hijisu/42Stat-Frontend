@@ -22,7 +22,7 @@ import {
   AverageDurationPerCircle,
   BlackholedCountPerCircle,
   BlackholedCountRecords,
-  CorrectionPointRanking,
+  // CorrectionPointRanking,
   UserCountPerLevel,
   UserRate,
   WalletRanking,
@@ -74,10 +74,10 @@ export const homePageDashboardContents: DashboardItemProps[] = [
     id: 12,
     content: AverageDurationPerCircle,
   },
-  {
-    id: 13,
-    content: CorrectionPointRanking,
-  },
+  // {
+  //   id: 13,
+  //   content: CorrectionPointRanking,
+  // },
   {
     id: 14,
     content: WalletRanking,

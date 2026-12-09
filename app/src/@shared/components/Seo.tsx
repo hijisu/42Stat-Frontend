@@ -7,7 +7,7 @@ type SeoProps = {
 
 export const Seo = ({
   title,
-  description = '42Stat은 42서울의 교육생들을 위한 통계 서비스입니다.',
+  description = '42Stat은 42경산의 교육생들을 위한 통계 서비스입니다.',
 }: SeoProps) => {
   return (
     <Helmet>

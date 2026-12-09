@@ -5,6 +5,7 @@ export const GET_LEADERBOARD_LIST = gql(/* GraphQL */ `
     getLeaderboardMetadata {
       promoList {
         promo
+        name
         beginAt
       }
       coalitionList {

@@ -24,6 +24,12 @@ export default defineConfig(({ command }) => {
       server: {
         host: 'frontend',
         port: 8080,
+        proxy: {
+          '/graphql': {
+            target: 'http://backend:4000',
+            changeOrigin: true,
+          },
+        },
       },
       preview: {
         host: 'localhost',

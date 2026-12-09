@@ -39,7 +39,7 @@ export const LevelRecords = () => {
   const userProfile = useContext(UserProfileContext);
 
   const title = '레벨 증가 그래프';
-  const description = '본과정 시작일로부터 최대 24개월';
+  const description = '본과정 시작일로부터 최대 36개월';
   const { loading, error, data } = useQuery(GET_LEVEL_RECORDS_VERSUS, {
     variables: { login1: myUserProfile.login, login2: userProfile.login },
   });
@@ -70,14 +70,14 @@ export const LevelRecords = () => {
       x: monthsPassed,
       y: level,
     })),
-    25,
+    37,
   );
   const levelSeries = padWithNullValues(
     levelRecords.map(({ monthsPassed, level }) => ({
       x: monthsPassed,
       y: level,
     })),
-    25,
+    37,
   );
 
   const series = [
@@ -132,7 +132,7 @@ const LevelRecordsChart = ({ series }: LevelRecordsChartProps) => {
     xaxis: {
       type: 'numeric',
       min: 0,
-      max: 24,
+      max: 36,
       tickAmount: 8,
       labels: {
         formatter: (value) => `${value}개월`,

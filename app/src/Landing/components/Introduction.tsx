@@ -88,25 +88,19 @@ export const Introduction = () => {
     if (!data) {
       return;
     }
-    const {
-      aliveCount,
-      blackholedCount,
-      memberCount,
-      evalCount,
-      trendingProject: {
-        projectPreview: { name: trendingProjectName },
-        value: trendingProjectValue,
-      },
-    } = data.getLanding;
-    setIntroData({
+    const { aliveCount, blackholedCount, memberCount, evalCount, trendingProject } =
+      data.getLanding;
+
+    setIntroData((prev) => ({
       daysAfterBeginAt: CALENDAR_DAYS_FROM_FT_BEGIN_AT,
       aliveCount,
       blackholedCount,
       memberCount,
       evalCount,
-      trendingProjectName,
-      trendingProjectValue,
-    });
+      trendingProjectName:
+        trendingProject?.projectPreview.name ?? prev.trendingProjectName,
+      trendingProjectValue: trendingProject?.value ?? prev.trendingProjectValue,
+    }));
   }, [data]);
 
   return (

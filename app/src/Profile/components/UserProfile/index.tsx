@@ -5,10 +5,6 @@ import styled from '@emotion/styled';
 import { truncate } from 'lodash-es';
 
 import coalition_black_cover from '@shared/assets/coalition/cover/coalition-black-cover.jpg';
-import coalition_gam_cover from '@shared/assets/coalition/cover/coalition-gam-cover.jpg';
-import coalition_gon_cover from '@shared/assets/coalition/cover/coalition-gon-cover.jpg';
-import coalition_gun_cover from '@shared/assets/coalition/cover/coalition-gun-cover.jpg';
-import coalition_lee_cover from '@shared/assets/coalition/cover/coalition-lee-cover.jpg';
 import { ALT } from '@shared/constants/accessibility';
 import type { Coalition } from '@shared/types/Coalition';
 import {
@@ -118,21 +114,6 @@ const Layout = styled.div<LayoutProps>`
   padding: 2rem 0;
 `;
 
-const getCoalitionBackgroundFallbackUrlById = (id: number) => {
-  switch (id) {
-    case 85:
-      return coalition_gun_cover;
-    case 86:
-      return coalition_gon_cover;
-    case 87:
-      return coalition_gam_cover;
-    case 88:
-      return coalition_lee_cover;
-    default:
-      return coalition_black_cover;
-  }
-};
-
 const getCoalitionBackgroundUrlByCoalition = (coalition?: Coalition | null) => {
   if (coalition == null || coalition.coverUrl == null) {
     return {
@@ -142,6 +123,6 @@ const getCoalitionBackgroundUrlByCoalition = (coalition?: Coalition | null) => {
   }
   return {
     backgroundUrl: coalition.coverUrl,
-    backgroundFallbackUrl: getCoalitionBackgroundFallbackUrlById(coalition.id),
+    backgroundFallbackUrl: coalition_black_cover,
   };
 };

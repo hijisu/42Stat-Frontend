@@ -1,7 +1,5 @@
 import { useAtomValue } from 'jotai';
 
-import { ReactComponent as MdCalculateFill } from '@shared/assets/icon/md-calculate-fill.svg';
-import { ReactComponent as MdCalculate } from '@shared/assets/icon/md-calculate.svg';
 import { ReactComponent as MdHomeFill } from '@shared/assets/icon/md-home-fill.svg';
 import { ReactComponent as MdHome } from '@shared/assets/icon/md-home.svg';
 import { ReactComponent as MdLeaderboardFill } from '@shared/assets/icon/md-leaderboard-fill.svg';
@@ -55,13 +53,6 @@ export const useNavRoutes = () => {
       path: ROUTES.EVALLOG,
       icon: MdQuickReference,
       iconFocused: MdQuickReferenceFill,
-    },
-    CALCULATOR: {
-      text: '블랙홀 계산기',
-      abbr: '계산기',
-      path: ROUTES.CALCULATOR,
-      icon: MdCalculate,
-      iconFocused: MdCalculateFill,
     },
     SETTING: {
       text: '설정',
